@@ -1,0 +1,81 @@
+NDC PONTO · GUIA DE INSTALAÇÃO
+================================
+
+O que está nesta pasta
+- index.html, app.js, styles.css, config.js, sw.js, manifest.webmanifest, icone*.png → a app
+- supabase/01-criar-base-de-dados.sql → o script da base de dados (não é preciso publicar)
+
+
+PASSO 1 · SUPABASE (a base de dados)
+------------------------------------
+1. Entre em supabase.com → New project → nome "ndc-ponto", região na Europa.
+   Guarde a password da base de dados num sítio seguro.
+   Nota: o plano gratuito permite 2 projetos ativos. Se já tem 2 (ex.: Efatá + outro),
+   tem de pausar um ou passar ao plano Pro.
+2. Menu da esquerda → SQL Editor → New query.
+   Abra o ficheiro supabase/01-criar-base-de-dados.sql, copie TUDO, cole e carregue em Run.
+   Deve aparecer "Success. No rows returned".
+3. Authentication → Sign In / Providers → Email:
+   - "Enable Email provider" LIGADO
+   - "Confirm email" DESLIGADO  ← muito importante
+   Guarde.
+   Em Authentication → Sign In / Providers, confirme também que "Allow new users to sign up" está LIGADO.
+4. Project Settings → API (ou "Data API" / "API Keys"): copie
+   - Project URL
+   - a chave "anon public"
+   NÃO copie a chave "service_role".
+
+
+PASSO 2 · LIGAR A APP AO SUPABASE
+---------------------------------
+Abra o config.js num editor de texto (Bloco de Notas, TextEdit ou no próprio GitHub)
+e troque os dois textos COLE_AQUI pelos valores do passo 1.4. Exemplo:
+
+  url: 'https://abcdefgh.supabase.co',
+  anonKey: 'eyJhbGciOi...',
+
+
+PASSO 3 · GITHUB (guarda o código)
+----------------------------------
+1. github.com → New repository → nome "ndc-ponto" → Private → Create.
+2. "uploading an existing file" → arraste TODOS os ficheiros desta pasta
+   (incluindo a pasta supabase) → Commit changes.
+
+
+PASSO 4 · VERCEL (publica a app)
+--------------------------------
+1. vercel.com → Add New → Project → escolha o repositório "ndc-ponto" → Import.
+2. Framework Preset: Other. Não mude mais nada → Deploy.
+3. Fica com um link do tipo ndc-ponto.vercel.app. É esse o link da app.
+   (Se usou o Netlify noutra app, funciona igual: Add new site → Import from GitHub.)
+Sempre que mudar um ficheiro no GitHub, o Vercel publica a nova versão sozinho.
+
+
+PASSO 5 · PRIMEIRO ACESSO DO ADMINISTRADOR
+------------------------------------------
+1. Abra o link da app → "Primeiro acesso".
+2. Código: NDC-ADMIN · nome completo · data de nascimento · escolha a senha.
+3. A partir daí entra sempre em "Entrar" com NDC-ADMIN e a sua senha.
+
+
+PASSO 6 · ADICIONAR FUNCIONÁRIOS
+--------------------------------
+Mais → Gestão → Funcionários → Novo. Indique função e valor à hora.
+A app cria um código (ex.: NDC-4821) e uma mensagem pronta a copiar para o WhatsApp.
+O funcionário abre o link, escolhe "Primeiro acesso", põe o código e cria a senha.
+Se alguém esquecer a senha: editar o funcionário → "Gerar novo código".
+
+
+PASSO 7 · INSTALAR NO TELEMÓVEL
+-------------------------------
+iPhone: abrir o link no Safari → Partilhar → "Adicionar ao ecrã principal".
+Android: abrir no Chrome → menu ⋮ → "Instalar app" (ou "Adicionar ao ecrã principal").
+
+
+SE ALGO CORRER MAL
+------------------
+- "Falta ligar ao servidor" → o config.js ainda tem COLE_AQUI.
+- "precisa de confirmação por email" → falta desligar "Confirm email" (passo 1.3).
+- "O servidor recusou o formato do login" → no config.js mude emailDomain para
+  outro domínio, por exemplo 'ndcponto.pt', e volte a publicar.
+- "Código inválido ou já utilizado" → o código está errado ou já foi ativado.

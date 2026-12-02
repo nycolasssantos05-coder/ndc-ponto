@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>NDC Ponto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3D3A">
+<meta name="description" content="NDC · Nycolas de Castro Unipessoal · Registo de ponto">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NDC Ponto">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-app.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="shell">
+  <div id="splash" aria-label="A abrir a aplicação">
+    <div class="sp-logo"><div class="sp-ring"></div><div class="sp-ring o"></div><img src="icone.png" alt="Símbolo NDC"></div>
+    <div class="sp-word" id="spWord"></div>
+    <div class="sp-tag">Nycolas de Castro Unipessoal<br><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.75">Registo de ponto</span></div>
+    <div class="sp-bar"><i></i></div>
+    <button class="sp-skip" id="spSkip">Toque para entrar</button>
+  </div>
+  <div id="app" style="display:contents"></div>
+  <canvas id="confetti" hidden></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
